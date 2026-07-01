@@ -1,0 +1,20 @@
+---
+import Icon from "./Icon.astro";
+import { waLink } from "../config";
+---
+
+<a
+  href={waLink()}
+  target="_blank"
+  rel="noopener"
+  aria-label="Contactar por WhatsApp"
+  class="group fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full bg-[#25D366] py-3 pl-3 pr-4 text-white shadow-[0_12px_30px_-8px_rgba(37,211,102,0.6)] transition-transform duration-300 hover:-translate-y-1"
+>
+  <span class="flex h-9 w-9 items-center justify-center">
+    <Icon name="whatsapp" class="h-7 w-7" />
+  </span>
+  <span class="max-w-0 overflow-hidden whitespace-nowrap text-sm font-medium opacity-0 transition-all duration-300 group-hover:max-w-[140px] group-hover:opacity-100">
+    Escribinos
+  </span>
+  <span class="absolute right-3 top-3 h-9 w-9 animate-ping rounded-full bg-[#25D366] opacity-30"></span>
+</a>
