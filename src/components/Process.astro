@@ -1,0 +1,43 @@
+---
+import { steps } from "../data";
+import Arches from "./Arches.astro";
+---
+
+<section id="proceso" class="relative overflow-hidden bg-ink py-24 text-cream md:py-32">
+  <div class="pointer-events-none absolute -right-20 bottom-0 w-[420px] opacity-10">
+    <Arches class="w-full text-cream" count={6} />
+  </div>
+
+  <div class="mx-auto max-w-6xl px-5 md:px-8">
+    <div class="reveal mb-16 max-w-2xl">
+      <p class="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-clay-soft">
+        Cómo trabajamos
+      </p>
+      <h2 class="text-balance text-4xl md:text-5xl">
+        Un proceso claro, de principio a fin
+      </h2>
+    </div>
+
+    <ol class="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        steps.map((step, i) => (
+          <li
+            class={`reveal reveal-delay-${i + 1} group bg-ink p-8 transition-colors duration-300 hover:bg-ink-soft`}
+          >
+            <span class="font-display text-5xl text-clay-soft/80 transition-colors duration-300 group-hover:text-clay-soft">
+              {step.number}
+            </span>
+            <h3 class="mt-6 text-2xl">{step.title}</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-cream/70">
+              {step.description}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="reveal mt-12 text-center font-display text-xl text-cream/80">
+      Menos trámites. Más foco en lo que importa: tu proyecto.
+    </p>
+  </div>
+</section>

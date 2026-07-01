@@ -1,0 +1,51 @@
+---
+import Icon from "./Icon.astro";
+import { benefits } from "../data";
+import { waLink } from "../config";
+
+const icons = ["shield", "spark", "chat", "draft", "clock"];
+---
+
+<section id="por-que" class="py-24 md:py-32">
+  <div class="mx-auto grid max-w-6xl gap-14 px-5 md:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+    <div class="reveal">
+      <p class="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-clay">
+        Por qué elegir ARQO
+      </p>
+      <h2 class="text-balance text-4xl text-ink md:text-5xl">
+        La tranquilidad de un equipo que entiende la normativa
+      </h2>
+      <p class="mt-5 text-lg leading-relaxed text-muted">
+        No solo presentamos trámites: interpretamos la normativa, diseñamos la
+        estrategia y gestionamos cada expediente para que tu proyecto avance sin
+        demoras.
+      </p>
+      <a
+        href={waLink()}
+        target="_blank"
+        rel="noopener"
+        class="group mt-8 inline-flex items-center gap-2 text-base font-medium text-ink"
+      >
+        <span class="border-b border-clay pb-0.5">Hablemos de tu proyecto</span>
+        <Icon name="arrowUpRight" class="h-5 w-5 text-clay transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </a>
+    </div>
+
+    <ul class="grid gap-4 sm:grid-cols-2">
+      {
+        benefits.map((benefit, i) => (
+          <li
+            class={`reveal reveal-delay-${(i % 2) + 1} flex items-start gap-4 rounded-2xl border border-line bg-surface p-6 transition-colors duration-300 hover:border-line-strong`}
+          >
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cream text-clay">
+              <Icon name={icons[i % icons.length]} class="h-5 w-5" />
+            </span>
+            <span class="pt-1.5 text-[15px] font-medium leading-snug text-ink-soft">
+              {benefit}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
