@@ -1,0 +1,102 @@
+---
+import Icon from "./Icon.astro";
+import Arches from "./Arches.astro";
+import { waLink, contact } from "../config";
+---
+
+<section id="inicio" class="relative overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28">
+  <!-- Decoración de fondo -->
+  <div class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -right-24 -top-10 h-[480px] w-[480px] rounded-full opacity-60 blur-3xl"
+      style="background: radial-gradient(circle, var(--color-sand) 0%, transparent 70%)"
+    >
+    </div>
+    <div
+      class="absolute -left-32 top-1/2 h-[360px] w-[360px] rounded-full opacity-40 blur-3xl"
+      style="background: radial-gradient(circle, var(--color-clay-soft) 0%, transparent 70%)"
+    >
+    </div>
+  </div>
+
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 md:px-8 lg:grid-cols-[1.05fr_0.95fr]">
+    <div>
+      <p
+        class="reveal mb-6 inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface/60 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-muted"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-clay"></span>
+        Del análisis urbanístico al proyecto
+      </p>
+
+      <h1 class="reveal reveal-delay-1 text-balance text-5xl leading-[1.03] text-ink sm:text-6xl lg:text-7xl">
+        Hacemos simple<br />
+        lo que parece <em class="not-italic text-clay">complejo.</em>
+      </h1>
+
+      <p class="reveal reveal-delay-2 mt-7 max-w-xl text-lg leading-relaxed text-ink-soft">
+        Anteproyectos y gestiones municipales en CABA para proyectos que avanzan.
+        Acompañamos a estudios, desarrolladores y particulares desde la evaluación
+        normativa hasta la aprobación de sus trámites.
+      </p>
+
+      <div class="reveal reveal-delay-3 mt-9 flex flex-wrap items-center gap-4">
+        <a
+          href="#contacto"
+          class="group inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-base font-medium text-cream transition-transform duration-300 hover:-translate-y-0.5"
+        >
+          Solicitar asesoramiento
+          <Icon name="arrow" class="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+        </a>
+        <a
+          href={waLink()}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-2 rounded-full border border-line-strong px-7 py-3.5 text-base font-medium text-ink transition-colors duration-300 hover:bg-surface"
+        >
+          <Icon name="whatsapp" class="h-5 w-5" />
+          WhatsApp
+        </a>
+      </div>
+
+      <dl class="reveal reveal-delay-4 mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-7">
+        <div>
+          <dt class="font-display text-3xl text-ink">CABA</dt>
+          <dd class="mt-1 text-xs uppercase tracking-wide text-muted">Foco normativo</dd>
+        </div>
+        <div>
+          <dt class="font-display text-3xl text-ink">9</dt>
+          <dd class="mt-1 text-xs uppercase tracking-wide text-muted">Servicios técnicos</dd>
+        </div>
+        <div>
+          <dt class="font-display text-3xl text-ink">100%</dt>
+          <dd class="mt-1 text-xs uppercase tracking-wide text-muted">Seguimiento integral</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Composición visual de marca -->
+    <div class="reveal reveal-delay-2 relative">
+      <div
+        class="relative overflow-hidden rounded-[2rem] border border-line-strong bg-gradient-to-br from-cream-deep to-sand/70 p-8 shadow-[0_30px_80px_-40px_rgba(27,26,24,0.45)]"
+      >
+        <div class="aspect-[4/5] w-full">
+          <Arches class="floaty h-full w-full text-ink/70" draw count={6} />
+        </div>
+        <div
+          class="absolute bottom-6 left-6 right-6 rounded-2xl border border-line-strong/70 bg-surface/85 px-5 py-4 backdrop-blur"
+        >
+          <p class="text-sm font-medium text-ink">Consultora técnica + gestión</p>
+          <p class="mt-1 text-xs text-muted">
+            Unimos normativa, anteproyecto y trámite en un mismo equipo.
+          </p>
+        </div>
+      </div>
+
+      <span
+        class="absolute -left-5 -top-5 hidden rounded-full bg-clay px-4 py-2 text-xs font-medium uppercase tracking-wider text-cream md:block"
+      >
+        {contact.location}
+      </span>
+    </div>
+  </div>
+</section>

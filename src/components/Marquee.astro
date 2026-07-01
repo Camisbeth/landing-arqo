@@ -1,0 +1,20 @@
+---
+import { services } from "../data";
+const items = services.map((s) => s.title);
+const loop = [...items, ...items];
+---
+
+<div class="marquee relative overflow-hidden border-y border-line bg-surface py-5">
+  <div class="marquee-track flex w-max items-center gap-10 whitespace-nowrap">
+    {
+      loop.map((item) => (
+        <span class="flex items-center gap-10 text-lg text-ink-soft">
+          <span class="font-display">{item}</span>
+          <span class="text-clay">✦</span>
+        </span>
+      ))
+    }
+  </div>
+  <div class="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-surface to-transparent"></div>
+  <div class="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-surface to-transparent"></div>
+</div>

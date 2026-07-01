@@ -1,0 +1,120 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { navLinks, waLink } from "../config";
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+  data-header
+>
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8">
+    <a href="#inicio" class="shrink-0" aria-label="Inicio">
+      <Logo />
+    </a>
+
+    <ul class="hidden items-center gap-8 md:flex">
+      {
+        navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="group relative text-sm font-medium text-ink-soft transition-colors hover:text-ink"
+            >
+              {link.label}
+              <span class="absolute -bottom-1 left-0 h-px w-0 bg-clay transition-all duration-300 group-hover:w-full" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="hidden md:block">
+      <a
+        href={waLink()}
+        target="_blank"
+        rel="noopener"
+        class="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-cream transition-transform duration-300 hover:-translate-y-0.5"
+      >
+        Consultar
+        <Icon name="arrowUpRight" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </a>
+    </div>
+
+    <button
+      type="button"
+      class="md:hidden text-ink"
+      aria-label="Abrir menú"
+      data-menu-open
+    >
+      <Icon name="menu" class="h-7 w-7" />
+    </button>
+  </nav>
+
+  <!-- Menú móvil -->
+  <div
+    class="fixed inset-0 z-50 translate-x-full bg-cream transition-transform duration-300 ease-out md:hidden"
+    data-menu-panel
+  >
+    <div class="flex items-center justify-between px-5 py-4">
+      <Logo />
+      <button type="button" aria-label="Cerrar menú" data-menu-close class="text-ink">
+        <Icon name="close" class="h-7 w-7" />
+      </button>
+    </div>
+    <ul class="flex flex-col gap-2 px-6 pt-8">
+      {
+        navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              data-menu-link
+              class="block border-b border-line py-4 font-display text-3xl text-ink"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="px-6 pt-8">
+      <a
+        href={waLink()}
+        target="_blank"
+        rel="noopener"
+        class="flex w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-4 text-base font-medium text-cream"
+      >
+        <Icon name="whatsapp" class="h-5 w-5" />
+        Consultar por WhatsApp
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector("[data-header]");
+  const onScroll = () => {
+    if (window.scrollY > 16) header?.classList.add("is-scrolled");
+    else header?.classList.remove("is-scrolled");
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const panel = document.querySelector("[data-menu-panel]");
+  const open = () => panel?.classList.remove("translate-x-full");
+  const close = () => panel?.classList.add("translate-x-full");
+  document.querySelector("[data-menu-open]")?.addEventListener("click", open);
+  document.querySelector("[data-menu-close]")?.addEventListener("click", close);
+  document
+    .querySelectorAll("[data-menu-link]")
+    .forEach((el) => el.addEventListener("click", close));
+</script>
+
+<style>
+  [data-header].is-scrolled {
+    background-color: color-mix(in srgb, var(--color-cream) 80%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-line);
+  }
+</style>
