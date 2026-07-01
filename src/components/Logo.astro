@@ -1,0 +1,49 @@
+---
+/**
+ * Logotipo de ARQO.
+ * - layout "lockup" (por defecto): arco + wordmark "arqo" en horizontal, legible.
+ * - layout "full": logo oficial completo (cuadrado).
+ */
+interface Props {
+  class?: string;
+  variant?: "dark" | "light";
+  layout?: "lockup" | "full";
+}
+const { class: className = "", variant = "dark", layout = "lockup" } = Astro.props;
+const invert = variant === "light" ? "[filter:invert(1)_brightness(2)]" : "";
+---
+
+{
+  layout === "full" ? (
+    <img
+      src="/icono-empresa.png"
+      alt="ARQO"
+      width="500"
+      height="500"
+      loading="eager"
+      decoding="async"
+      class={`h-12 w-auto ${invert} ${className}`}
+    />
+  ) : (
+    <span class={`inline-flex items-center gap-2.5 ${className}`} aria-label="ARQO" role="img">
+      <img
+        src="/logo-arco.png"
+        alt=""
+        width="237"
+        height="253"
+        loading="eager"
+        decoding="async"
+        class={`h-9 w-auto ${invert}`}
+      />
+      <img
+        src="/logo-arqo-texto.png"
+        alt=""
+        width="103"
+        height="36"
+        loading="eager"
+        decoding="async"
+        class={`h-[1.15rem] w-auto ${invert}`}
+      />
+    </span>
+  )
+}
