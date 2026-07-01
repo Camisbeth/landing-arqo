@@ -1,0 +1,37 @@
+---
+/**
+ * Arcos concéntricos en line-art — elemento gráfico de marca de ARQO.
+ * Reutiliza el lenguaje visual del isotipo (la "n" en forma de arco).
+ */
+interface Props {
+  class?: string;
+  count?: number;
+  draw?: boolean; // animar el trazo al entrar en viewport
+}
+const { class: className = "", count = 5, draw = false } = Astro.props;
+
+const W = 320;
+const H = 200;
+const gap = 26;
+const arches = Array.from({ length: count }, (_, i) => {
+  const inset = i * gap;
+  const x = inset;
+  const w = W - inset * 2;
+  const top = inset;
+  const r = w / 2;
+  // Arco: sube por la izquierda, semicírculo arriba, baja por la derecha
+  return `M ${x} ${H} L ${x} ${top + r} A ${r} ${r} 0 0 1 ${x + w} ${top + r} L ${x + w} ${H}`;
+});
+---
+
+<svg
+  class={`arch-svg ${draw ? "arch-draw" : ""} ${className}`}
+  viewBox={`0 0 ${W} ${H}`}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.2"
+  aria-hidden="true"
+  style={`--len:${H + W}`}
+>
+  {arches.map((d) => <path d={d} />)}
+</svg>
