@@ -1,0 +1,416 @@
+---
+import Icon from "./Icon.astro";
+import Arches from "./Arches.astro";
+import { contact, formConfig, whatsappDefaultMessage } from "../config";
+
+const channels = [
+  contact.email && {
+    icon: "mail",
+    label: "Email",
+    value: contact.email,
+    href: `mailto:${contact.email}`,
+    mail: contact.email,
+  },
+  contact.whatsapp && {
+    icon: "whatsapp",
+    label: "WhatsApp",
+    value: "Escribinos ahora",
+    href: `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(whatsappDefaultMessage)}`,
+    mail: "",
+  },
+  contact.calendly && {
+    icon: "calendar",
+    label: "Agendar consulta",
+    value: "Reservá un horario",
+    href: contact.calendly,
+    mail: "",
+  },
+].filter(Boolean) as { icon: string; label: string; value: string; href: string; mail: string }[];
+
+const socials = [
+  contact.instagram && { icon: "instagram", href: contact.instagram, label: "Instagram" },
+  contact.linkedin && { icon: "linkedin", href: contact.linkedin, label: "LinkedIn" },
+].filter(Boolean) as { icon: string; href: string; label: string }[];
+---
+
+<section id="contacto" class="relative overflow-hidden py-24 md:py-32">
+  <div class="pointer-events-none absolute -left-24 top-10 w-[360px] opacity-[0.07]">
+    <Arches class="w-full text-ink" count={6} />
+  </div>
+
+  <div class="mx-auto max-w-6xl px-5 md:px-8">
+    <div class="grid gap-12 lg:grid-cols-[0.95fr_1.05fr]">
+      <!-- Columna de info -->
+      <div class="reveal">
+        <p class="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-clay">
+          Contacto
+        </p>
+        <h2 class="text-balance text-4xl text-ink md:text-5xl">
+          ¿Tenés dudas sobre tu proyecto?
+        </h2>
+        <p class="mt-5 max-w-md text-lg leading-relaxed text-muted">
+          Te ayudamos a definir el camino más eficiente para avanzar. Contanos de
+          qué se trata y te respondemos a la brevedad.
+        </p>
+
+        <div class="mt-10 space-y-3">
+          {
+            channels.map((c) => (
+              <a
+                href={c.href}
+                target={c.href.startsWith("http") ? "_blank" : undefined}
+                rel="noopener"
+                data-mail-trigger={c.mail || undefined}
+                class="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong"
+              >
+                <span class="flex h-11 w-11 items-center justify-center rounded-full bg-cream text-ink transition-colors duration-300 group-hover:bg-ink group-hover:text-cream">
+                  <Icon name={c.icon} class="h-5 w-5" />
+                </span>
+                <span>
+                  <span class="block text-xs uppercase tracking-wide text-muted">
+                    {c.label}
+                  </span>
+                  <span class="block font-medium text-ink">{c.value}</span>
+                </span>
+                <Icon name="arrowUpRight" class="ml-auto h-5 w-5 text-muted transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            ))
+          }
+        </div>
+
+        {
+          socials.length > 0 && (
+            <div class="mt-8 flex items-center gap-3">
+              <span class="text-sm text-muted">Seguinos:</span>
+              {socials.map((s) => (
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={s.label}
+                  class="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-colors duration-300 hover:bg-ink hover:text-cream"
+                >
+                  <Icon name={s.icon} class="h-5 w-5" />
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+
+      <!-- Formulario -->
+      <div class="reveal reveal-delay-1">
+        <form
+          id="contact-form"
+          class="rounded-[1.75rem] border border-line bg-surface p-7 md:p-9"
+          data-web3forms-key={formConfig.web3formsKey}
+          data-email={contact.email}
+        >
+          <div class="grid gap-5">
+            <div class="grid gap-2">
+              <label for="nombre" class="text-sm font-medium text-ink-soft">Nombre</label>
+              <input
+                id="nombre"
+                name="nombre"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Tu nombre"
+                class="rounded-xl border border-line bg-cream px-4 py-3 text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-clay"
+              />
+            </div>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div class="grid gap-2">
+                <label for="email" class="text-sm font-medium text-ink-soft">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="tucorreo@mail.com"
+                  class="rounded-xl border border-line bg-cream px-4 py-3 text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-clay"
+                />
+              </div>
+              <div class="grid gap-2">
+                <label for="telefono" class="text-sm font-medium text-ink-soft">Teléfono</label>
+                <input
+                  id="telefono"
+                  name="telefono"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="(opcional)"
+                  class="rounded-xl border border-line bg-cream px-4 py-3 text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-clay"
+                />
+              </div>
+            </div>
+
+            <div class="grid gap-2">
+              <label for="asunto" class="text-sm font-medium text-ink-soft">Tipo de consulta</label>
+              <select
+                id="asunto"
+                name="asunto"
+                class="rounded-xl border border-line bg-cream px-4 py-3 text-ink outline-none transition-colors focus:border-clay"
+              >
+                <option>Anteproyecto</option>
+                <option>Factibilidad</option>
+                <option>Permiso de obra</option>
+                <option>Permiso de demolición</option>
+                <option>Aviso de obra</option>
+                <option>Conforme de obra</option>
+                <option>Regularización</option>
+                <option>Consulta urbanística / DGIUR</option>
+                <option>Otra consulta</option>
+              </select>
+            </div>
+
+            <div class="grid gap-2">
+              <label for="mensaje" class="text-sm font-medium text-ink-soft">Mensaje</label>
+              <textarea
+                id="mensaje"
+                name="mensaje"
+                rows="4"
+                required
+                placeholder="Contanos sobre tu proyecto o trámite…"
+                class="resize-none rounded-xl border border-line bg-cream px-4 py-3 text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-clay"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="group inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5 text-base font-medium text-cream transition-transform duration-300 hover:-translate-y-0.5"
+            >
+              <span data-submit-text>Enviar consulta</span>
+              <Icon name="arrow" class="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+            </button>
+
+            <p
+              data-form-status
+              class="hidden rounded-xl border px-4 py-3 text-sm"
+              role="status"
+            ></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Selector: con qué abrir el correo -->
+  <div
+    data-mail-modal
+    class="fixed inset-0 z-[70] hidden items-center justify-center p-5"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Elegí con qué abrir tu correo"
+  >
+    <div data-mail-overlay class="absolute inset-0 bg-ink/40 backdrop-blur-sm"></div>
+    <div
+      class="relative w-full max-w-sm rounded-3xl border border-line bg-surface p-6 shadow-[0_30px_80px_-30px_rgba(27,26,24,0.6)]"
+    >
+      <button
+        type="button"
+        data-mail-close
+        aria-label="Cerrar"
+        class="absolute right-4 top-4 text-muted transition-colors hover:text-ink"
+      >
+        <Icon name="close" class="h-5 w-5" />
+      </button>
+
+      <h3 class="font-display text-2xl text-ink">Abrir tu correo</h3>
+      <p class="mt-2 text-sm text-muted">
+        Elegí con qué querés enviar el mail a <span class="text-ink">{contact.email}</span>.
+      </p>
+
+      <div class="mt-5 grid gap-2.5">
+        <a
+          data-mail-gmail
+          href="#"
+          target="_blank"
+          rel="noopener"
+          class="flex items-center gap-3 rounded-xl border border-line bg-cream px-4 py-3 font-medium text-ink transition-colors hover:border-line-strong hover:bg-surface"
+        >
+          <Icon name="mail" class="h-5 w-5 text-clay" />
+          Gmail
+        </a>
+        <a
+          data-mail-outlook
+          href="#"
+          target="_blank"
+          rel="noopener"
+          class="flex items-center gap-3 rounded-xl border border-line bg-cream px-4 py-3 font-medium text-ink transition-colors hover:border-line-strong hover:bg-surface"
+        >
+          <Icon name="mail" class="h-5 w-5 text-clay" />
+          Outlook
+        </a>
+        <a
+          data-mail-default
+          href="#"
+          class="flex items-center gap-3 rounded-xl border border-line bg-cream px-4 py-3 font-medium text-ink transition-colors hover:border-line-strong hover:bg-surface"
+        >
+          <Icon name="mail" class="h-5 w-5 text-clay" />
+          App de correo del dispositivo
+        </a>
+        <button
+          type="button"
+          data-mail-copy
+          class="flex items-center gap-3 rounded-xl border border-line bg-cream px-4 py-3 text-left font-medium text-ink transition-colors hover:border-line-strong hover:bg-surface"
+        >
+          <Icon name="check" class="h-5 w-5 text-clay" />
+          Copiar correo y datos
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // ---- Toast reutilizable (feedback visible) ----
+  function toast(message: string) {
+    let el = document.getElementById("arqo-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "arqo-toast";
+      el.style.cssText =
+        "position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);" +
+        "background:var(--color-ink);color:var(--color-cream);padding:12px 20px;border-radius:9999px;" +
+        "font-size:14px;font-weight:500;box-shadow:0 12px 30px -8px rgba(0,0,0,.4);z-index:60;" +
+        "opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;max-width:90vw;text-align:center;";
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    requestAnimationFrame(() => {
+      el!.style.opacity = "1";
+      el!.style.transform = "translateX(-50%) translateY(0)";
+    });
+    window.clearTimeout((el as any)._t);
+    (el as any)._t = window.setTimeout(() => {
+      el!.style.opacity = "0";
+      el!.style.transform = "translateX(-50%) translateY(20px)";
+    }, 3200);
+  }
+
+  // ---- Selector "abrir tu correo" (Gmail / Outlook / app / copiar) ----
+  const modal = document.querySelector<HTMLElement>("[data-mail-modal]");
+  const enc = encodeURIComponent;
+
+  function openMailChooser(to: string, subject = "", body = "") {
+    if (!modal) return;
+    const gmail = modal.querySelector<HTMLAnchorElement>("[data-mail-gmail]")!;
+    const outlook = modal.querySelector<HTMLAnchorElement>("[data-mail-outlook]")!;
+    const def = modal.querySelector<HTMLAnchorElement>("[data-mail-default]")!;
+    const copy = modal.querySelector<HTMLButtonElement>("[data-mail-copy]")!;
+
+    gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(to)}&su=${enc(subject)}&body=${enc(body)}`;
+    outlook.href = `https://outlook.live.com/mail/0/deeplink/compose?to=${enc(to)}&subject=${enc(subject)}&body=${enc(body)}`;
+    def.href = `mailto:${to}?subject=${enc(subject)}&body=${enc(body)}`;
+
+    copy.onclick = async () => {
+      const text = body ? `Para: ${to}\nAsunto: ${subject}\n\n${body}` : to;
+      try {
+        await navigator.clipboard.writeText(text);
+        toast(body ? "Consulta copiada al portapapeles" : "Email copiado: " + to);
+      } catch {
+        toast("Escribinos a " + to);
+      }
+      closeMailChooser();
+    };
+
+    // Al elegir una opción, cerramos el modal.
+    [gmail, outlook, def].forEach((a) => {
+      a.onclick = () => closeMailChooser();
+    });
+
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeMailChooser() {
+    if (!modal) return;
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+    document.body.style.overflow = "";
+  }
+
+  modal?.querySelector("[data-mail-overlay]")?.addEventListener("click", closeMailChooser);
+  modal?.querySelector("[data-mail-close]")?.addEventListener("click", closeMailChooser);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMailChooser();
+  });
+
+  // ---- Botones de email → abren el selector de correo ----
+  document.querySelectorAll<HTMLElement>("[data-mail-trigger]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      const email = el.dataset.mailTrigger;
+      if (!email) return;
+      e.preventDefault();
+      openMailChooser(email);
+    });
+  });
+
+  // ---- Formulario de contacto → envía por email ----
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector("[data-form-status]") as HTMLElement;
+    const submitText = form.querySelector("[data-submit-text]") as HTMLElement;
+    const key = form.dataset.web3formsKey?.trim();
+    const studioEmail = form.dataset.email?.trim() || "";
+
+    const show = (msg: string, ok: boolean) => {
+      status.textContent = msg;
+      status.classList.remove("hidden");
+      status.style.borderColor = ok ? "var(--color-line-strong)" : "#c2410c";
+      status.style.color = ok ? "var(--color-ink)" : "#9a3412";
+      status.style.background = ok ? "var(--color-cream)" : "#fef2f2";
+    };
+
+    const buildBody = (data: FormData) =>
+      `Nombre: ${data.get("nombre")}\n` +
+      `Email: ${data.get("email")}\n` +
+      `Teléfono: ${data.get("telefono") || "-"}\n` +
+      `Tipo de consulta: ${data.get("asunto")}\n\n` +
+      `${data.get("mensaje")}`;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+
+      // Opción A: Web3Forms configurado → llega directo a la casilla del estudio.
+      if (key) {
+        submitText.textContent = "Enviando…";
+        try {
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: key,
+              subject: `Consulta web — ${data.get("asunto")}`,
+              from_name: "Sitio ARQO",
+              ...Object.fromEntries(data.entries()),
+            }),
+          });
+          if (res.ok) {
+            form.reset();
+            show("¡Gracias! Recibimos tu consulta y te responderemos a la brevedad.", true);
+          } else {
+            show(`Hubo un problema al enviar. Escribinos a ${studioEmail}.`, false);
+          }
+        } catch {
+          show(`No pudimos enviar el formulario. Escribinos a ${studioEmail}.`, false);
+        } finally {
+          submitText.textContent = "Enviar consulta";
+        }
+        return;
+      }
+
+      // Opción B (por defecto): selector para abrir el correo del visitante.
+      const subject = `Consulta web — ${data.get("asunto")}`;
+      openMailChooser(studioEmail, subject, buildBody(data));
+      show(
+        `Elegí con qué abrir tu correo. La consulta ya queda cargada para enviar a ${studioEmail}.`,
+        true
+      );
+    });
+  }
+</script>
