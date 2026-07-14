@@ -154,11 +154,11 @@ const socials = [
                 class="rounded-xl border border-line bg-cream px-4 py-3 text-ink outline-none transition-colors focus:border-clay"
               >
                 <option>Anteproyecto</option>
-                <option>Factibilidad</option>
+                <option>Prefactibilidad</option>
                 <option>Permiso de obra</option>
                 <option>Permiso de demolición</option>
                 <option>Aviso de obra</option>
-                <option>Conforme de obra</option>
+                <option>Conforme a obra</option>
                 <option>Regularización</option>
                 <option>Consulta urbanística / DGIUR</option>
                 <option>Otra consulta</option>
@@ -301,7 +301,18 @@ const socials = [
     const def = modal.querySelector<HTMLAnchorElement>("[data-mail-default]")!;
     const copy = modal.querySelector<HTMLButtonElement>("[data-mail-copy]")!;
 
-    gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(to)}&su=${enc(subject)}&body=${enc(body)}`;
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    // En celular, el link web de Gmail abre la app pero NO pre-carga el mensaje.
+    // El esquema googlegmail:// sí abre el correo con todo cargado.
+    if (isMobile) {
+      gmail.href = `googlegmail:///co?to=${enc(to)}&subject=${enc(subject)}&body=${enc(body)}`;
+      gmail.removeAttribute("target");
+    } else {
+      gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(to)}&su=${enc(subject)}&body=${enc(body)}`;
+      gmail.setAttribute("target", "_blank");
+    }
+
     outlook.href = `https://outlook.live.com/mail/0/deeplink/compose?to=${enc(to)}&subject=${enc(subject)}&body=${enc(body)}`;
     def.href = `mailto:${to}?subject=${enc(subject)}&body=${enc(body)}`;
 

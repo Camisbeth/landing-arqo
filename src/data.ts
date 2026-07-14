@@ -14,7 +14,7 @@ export const services: Service[] = [
     icon: "draft",
   },
   {
-    title: "Factibilidad",
+    title: "Prefactibilidad",
     description:
       "Analizamos indicadores urbanísticos y restricciones para determinar la viabilidad del proyecto.",
     icon: "check",
@@ -38,7 +38,7 @@ export const services: Service[] = [
     icon: "notice",
   },
   {
-    title: "Conforme de Obra",
+    title: "Conforme a Obra",
     description:
       "Asistencia en la obtención de conformes y documentación final.",
     icon: "stamp",

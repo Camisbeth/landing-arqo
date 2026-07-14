@@ -1,5 +1,4 @@
 ---
-import Icon from "./Icon.astro";
 import { waLink } from "../config";
 ---
 
@@ -8,13 +7,22 @@ import { waLink } from "../config";
   target="_blank"
   rel="noopener"
   aria-label="Contactar por WhatsApp"
-  class="group fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full bg-[#25D366] py-3 pl-3 pr-4 text-white shadow-[0_12px_30px_-8px_rgba(37,211,102,0.6)] transition-transform duration-300 hover:-translate-y-1"
+  class="group fixed bottom-5 right-5 z-40 block"
 >
-  <span class="flex h-9 w-9 items-center justify-center">
-    <Icon name="whatsapp" class="h-7 w-7" />
-  </span>
-  <span class="max-w-0 overflow-hidden whitespace-nowrap text-sm font-medium opacity-0 transition-all duration-300 group-hover:max-w-[140px] group-hover:opacity-100">
+  <span
+    class="pointer-events-none absolute right-[4.5rem] top-1/2 -translate-y-1/2 translate-x-2 whitespace-nowrap rounded-full bg-ink px-3.5 py-2 text-sm font-medium text-cream opacity-0 shadow-lg transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+  >
     Escribinos
   </span>
-  <span class="absolute right-3 top-3 h-9 w-9 animate-ping rounded-full bg-[#25D366] opacity-30"></span>
+
+  <span
+    class="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_-8px_rgba(37,211,102,0.6)] transition-transform duration-300 group-hover:-translate-y-1"
+  >
+    <span class="absolute inset-0 rounded-full bg-[#25D366] opacity-40 animate-ping"></span>
+    <svg viewBox="0 0 32 32" fill="currentColor" class="relative h-8 w-8" aria-hidden="true">
+      <path
+        d="M16 .5C7.5.5.6 7.4.6 15.9c0 2.8.75 5.5 2.1 7.9L.5 31.5l7.9-2.06c2.3 1.25 4.9 1.9 7.6 1.9 8.5 0 15.4-6.9 15.4-15.4S24.5.5 16 .5zm0 28.1c-2.4 0-4.75-.65-6.8-1.85l-.5-.3-4.7 1.25 1.25-4.6-.3-.5c-1.35-2.1-2.05-4.55-2.05-7.05 0-7.1 5.8-12.9 12.9-12.9S28.9 8.8 28.9 15.9 23.1 28.6 16 28.6zm7.1-9.65c-.4-.2-2.3-1.15-2.65-1.25-.35-.15-.6-.2-.85.2-.25.4-1 1.25-1.2 1.5-.25.25-.45.3-.85.1-.4-.2-1.65-.6-3.15-1.95-1.15-1.05-1.95-2.3-2.15-2.7-.2-.4 0-.6.2-.8.2-.2.4-.45.6-.7.15-.25.2-.4.35-.7.1-.25.05-.5-.05-.7-.1-.2-.85-2.15-1.2-2.9-.3-.75-.65-.65-.85-.65h-.75c-.25 0-.65.1-1 .5-.35.4-1.3 1.3-1.3 3.15 0 1.85 1.35 3.65 1.55 3.9.2.25 2.65 4.05 6.45 5.7.9.4 1.6.6 2.15.75.9.3 1.7.25 2.35.15.7-.1 2.3-.95 2.6-1.85.3-.9.3-1.65.2-1.85-.1-.15-.35-.25-.75-.45z"
+      ></path>
+    </svg>
+  </span>
 </a>
