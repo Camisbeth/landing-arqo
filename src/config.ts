@@ -11,7 +11,7 @@ export const site = {
   tagline: "Hacemos simple lo que parece complejo.",
   description:
     "Anteproyectos y gestiones municipales en CABA. Acompañamos a estudios, desarrolladores y particulares desde la evaluación normativa hasta la aprobación de sus trámites.",
-  url: "https://arqo.com.ar",
+  url: "https://www.arqoestudio.com.ar",
 };
 
 export const contact = {
