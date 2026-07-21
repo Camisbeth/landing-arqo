@@ -18,9 +18,8 @@ export const contact = {
   email: "aarqo.estudio@gmail.com",
 
   // Número de WhatsApp en formato internacional, SOLO dígitos (sin +, espacios ni guiones).
-  // Argentina (móvil): 54 + 9 + área + número. Cel 11 3431-0378 → 5491134310378
-  // (si no funcionara, probar la variante sin 9: 541134310378)
-  whatsapp: "5491134310378",
+  // Argentina (móvil): 54 + 9 + área + número. Cel +54 9 11 6038-5524 → 5491160385524
+  whatsapp: "5491160385524",
 
   // Link de Calendly (o similar) para agendar consultas. Vacío = se oculta.
   calendly: "",
